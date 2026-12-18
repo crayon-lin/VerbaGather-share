@@ -70,7 +70,7 @@ export default function Import() {
   }, [settings.defaultBookId, params])
 
   const buildRows = async (parsed: ParsedWord[], dictionaryOnly = false) => {
-    const clean = dedupeWords(parsed.filter((p) => p.term && p.term.length > 1)).slice(0, 800)
+    const clean = dedupeWords(parsed.filter((p) => p.term && p.term.length > 1)).slice(0, 5000)
     if (!clean.length) {
       toast('没有解析到英文单词，换个文件或检查文本格式', 'error')
       return
@@ -258,7 +258,7 @@ export default function Import() {
                   <p className="mt-1 text-[11px] leading-relaxed text-muted">
                     支持 .pdf / .docx / .csv / .tsv / .txt / .md / .json
                     <br />
-                    单文件最大 20 MB，一次最多 800 个词
+                    单文件最大 20 MB，一次最多 5000 个词
                   </p>
                   <button
                     type="button"

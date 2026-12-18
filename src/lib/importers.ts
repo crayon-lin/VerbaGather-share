@@ -15,7 +15,7 @@ function normalizeTerm(raw: string) {
     .trim()
 }
 
-export function parseWordText(text: string, limit = 800): ParsedWord[] {
+export function parseWordText(text: string, limit = 5000): ParsedWord[] {
   const out: ParsedWord[] = []
   const seen = new Set<string>()
   const lines = text.split(/\r?\n/)
