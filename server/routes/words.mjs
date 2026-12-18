@@ -226,7 +226,7 @@ const bulkInput = z.object({
         example_cn: z.string().optional().default(''),
       }),
     )
-    .max(2000),
+    .max(5000),
 })
 
 router.post('/books/:id/words/bulk', (req, res) => {
@@ -287,7 +287,7 @@ router.post('/books/:id/words/bulk', (req, res) => {
 })
 
 const dictBatchInput = z.object({
-  terms: z.array(z.string()).max(2000),
+  terms: z.array(z.string()).max(5000),
   bookId: z.string().optional(),
 })
 
